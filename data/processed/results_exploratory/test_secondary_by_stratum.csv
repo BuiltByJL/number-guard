@@ -1,0 +1,17 @@
+stratum,checker,good,false_rejections,errors,caught
+none,G,946,79,14,14
+none,G2,946,2,14,14
+none,G3,946,2,14,14
+none,G4,946,2,14,14
+cue_no_correction,G,465,30,15,5
+cue_no_correction,G2,465,0,15,8
+cue_no_correction,G3,465,0,15,15
+cue_no_correction,G4,465,0,15,15
+other_corrected,G,355,25,5,3
+other_corrected,G2,355,0,5,2
+other_corrected,G3,355,0,5,5
+other_corrected,G4,355,0,5,5
+number_corrected,G,481,47,119,25
+number_corrected,G2,481,0,119,23
+number_corrected,G3,481,78,119,33
+number_corrected,G4,481,78,119,117

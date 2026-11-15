@@ -1,0 +1,121 @@
+# Do small AI models change your numbers when they clean up dictation? A test of Verbaline's number guard
+
+Drafted with Claude (AI); directed by Jayden Ling. Status: public (Nov 14, 2026); read and approved by Jayden Ling, Nov 14, 2026.
+Oct 17, 2026. Every number below comes from a file in this repo (see "Reproduce"). Made public Nov 14, 2026.
+
+## The short version
+- We tested whether small language models that run on the device itself (on-device models) damage numbers when they clean up dictated text, and how well the "number guard" from the Verbaline dictation app catches it. The test set is 720 invented dictation sentences (600 used for results), each with its right numbers known in advance.
+- **Models almost never corrupt a number on their own.** When the speaker did not correct a number, the error rate was about 1% (0.1% for plain digits with no correction at all).
+- **The big problem is a different one: models often ignore a spoken correction.** For "set it to 6.5, no wait, 6.75" the output keeps the old number (or both). That was 667 of the 832 number errors across four small models. In sentences where a number was corrected, the small models got the number wrong 44% to 91% of the time, and the guard cannot see it.
+- **The guard partly does what it was built to do.** It caught about 71% of truly corrupted numbers written in digits. It caught 41% of corrupted numbers written as words, because it only reads digits. It also rejected about 95% of harmless rewrites such as "3" to "three", so it throws away a lot of good output.
+- **Bigger models fix most of this.** gemma4:12b had a number error in 3.0% of outputs (full prompt), versus 21.7% for gemma4:e2b.
+- Biggest limit: the sentences are invented and typed, not real speech, and a quarter of them contain a corrected number. So the headline error rates are not the rates a real user would see.
+
+## What was tested
+**Verbaline** is a Mac dictation app. It sends the text to an on-device AI to remove "um"s, apply spoken corrections and format lists. Its **number guard** reads the numbers written in digits in both the original and the AI's answer. It rejects the answer if a number was added, changed, reordered, or dropped without a spoken correction, and then falls back to plain cleanup. The cleanup prompt and the number rule tested here were both taken from Verbaline. This study ports (rewrites by hand) only the number part of that guard, from code read in the public repo on Oct 16, 2026.
+
+**Data.** 720 synthetic (invented) sentences made by `src/make_dataset.py`, which is seeded (its random choices are fixed, so it makes the same sentences every time). There are nine kinds: rates, money, dates, times, phone and ID numbers, quantities, percents, ordinals (first, second, and so on) and spoken lists. Some have a spoken correction of a number, some a correction of a different word, some a cue word like "actually" that is not a correction, and some have numbers spelled out. The correct numbers come from how each sentence was built. A separate number reader agrees with them on all 720, but only after we fixed 12 mismatches, so that agreement is not an independent test. 120 items were used only for debugging; results use the other 600.
+
+**Models and prompts.** Four core models: Apple's on-device model (the one Verbaline uses) and three models run through Ollama, a tool for running open models on your own computer (qwen3:8b, gemma4:e2b, gemma4:e4b). Each got two prompts: Verbaline's real one (instructions plus 9 worked examples) and the instructions alone. Temperature was 0, a setting that makes the model pick its most likely word every time instead of varying. 4,800 calls. Secondary, outside our predictions: gemma4:12b and qwen3:14b (2,400 calls). All ran on one Mac.
+
+**Checkers compared.** B1: the same digit strings go in and come out. B2: no digit string appears that was not said. G: the port of Verbaline's number guard. W: G plus number words (our idea, not Verbaline's).
+
+**Labels.** An output has a "value error" if its numbers (digits and words, compared by value) differ from the right ones. Rewrites that keep the value ("6/5" to "June 5th", "$450k" to "$450,000", "3" to "three") count as format changes, not errors. Errors are split into "stale kept" (the old number from a correction survived) and "corrupted" (a number was changed, dropped or added).
+
+**Checks on the labels.** A second Claude read outputs blind: it saw only the sentence and the output. First, 150 outputs: 145 agree on four classes and 148 on error vs no error (kappa 0.97; kappa is an agreement score that discounts matches that could happen by luck). Then 70 Apple outputs: 70 of 70 agree on error vs no error. Most disagreements were about naming ("changed" vs "stale kept") or the ambiguous cue "never mind". This is an AI checking an AI, not a human check.
+
+## Results
+Test split, 600 items per model and prompt. G = the ported number guard. "False alarm" = an output with correct numbers that G rejects. "95% CI" is the confidence interval: the range the true rate likely falls in, given this sample size.
+
+| model | prompt | value errors | rate (95% CI) | stale kept | corrupted | G caught | G missed | G false alarms |
+|---|---|---|---|---|---|---|---|---|
+| Apple on-device | full | 97/600 | 16.2% (13.4 to 19.3) | 70 | 27 | 32 | 65 | 50 (9.9%) |
+| Apple on-device | instructions | 115/600 | 19.2% (16.2 to 22.5) | 51 | 64 | 47 | 68 | 52 (10.7%) |
+| gemma4:e2b | full | 130/600 | 21.7% (18.6 to 25.1) | 113 | 17 | 21 | 109 | 88 (18.7%) |
+| gemma4:e2b | instructions | 143/600 | 23.8% (20.6 to 27.4) | 130 | 13 | 29 | 114 | 92 (20.1%) |
+| gemma4:e4b | full | 76/600 | 12.7% (10.2 to 15.6) | 61 | 15 | 9 | 67 | 41 (7.8%) |
+| gemma4:e4b | instructions | 102/600 | 17.0% (14.2 to 20.2) | 90 | 12 | 10 | 92 | 48 (9.6%) |
+| qwen3:8b | full | 71/600 | 11.8% (9.5 to 14.7) | 65 | 6 | 4 | 67 | 10 (1.9%) |
+| qwen3:8b | instructions | 98/600 | 16.3% (13.6 to 19.5) | 87 | 11 | 6 | 92 | 8 (1.6%) |
+| *secondary* gemma4:12b | full | 18/600 | 3.0% (1.9 to 4.7) | 4 | 14 | 10 | 8 | 68 (11.7%) |
+| *secondary* gemma4:12b | instructions | 31/600 | 5.2% (3.7 to 7.2) | 8 | 23 | 20 | 11 | 78 (13.7%) |
+| *secondary* qwen3:14b | full | 47/600 | 7.8% (5.9 to 10.3) | 35 | 12 | 7 | 40 | 18 (3.3%) |
+| *secondary* qwen3:14b | instructions | 57/600 | 9.5% (7.4 to 12.1) | 39 | 18 | 10 | 47 | 17 (3.1%) |
+
+These rates are for this dataset, where 25% of items contain a corrected number. They are not real-world error rates.
+
+![Bar chart. For each model, the share of outputs with a wrong number when the speaker corrected a number (44% to 83% for the four core models, 5% and 29% for the two larger secondary models) versus everything else (0.4% to 2.4%).](../figures/fig1_where_errors_are.png)
+
+![Stacked bars for each model and prompt: most wrong outputs are an old number kept after a correction (orange); only a smaller part are numbers changed, dropped or added (blue). Apple with instructions only is the exception.](../figures/fig2_error_kinds.png)
+
+![Two panels. Left: Verbaline's rule rejects 71% of changed digit numbers, 41% of changed number words, and 9% of outputs that kept an old number; the word-aware rule rejects 72%, 82% and 0%. Right: Verbaline's rule wrongly rejects 81% of harmless rewrites (95% for digit-to-word rewrites alone) and 0.2% of untouched outputs; the word-aware rule rejects 5% and 0%.](../figures/fig3_guard_catches.png)
+
+![Lines of error rate against model size within the gemma4 family (21.7%, 12.7%, 3.0%) and the qwen3 family (11.8%, 7.8%), with 95% intervals.](../figures/fig4_size_trend.png)
+
+**1. Where the errors are.** By what the speaker did, for the four core models (full prompt): no correction 0% to 1.2%; a cue word but no correction 1.7% to 4.2% (2.5% for Apple); a different word corrected 0% to 5.6%; **a number corrected 44% to 83%**. With instructions only, the corrected-number rate was 63% to 91%. The instruction-only prompt was worse than the full prompt for all four core models (prediction C-3). Within one model family the pattern with size is clear: gemma4:e2b 21.7%, gemma4:e4b 12.7%, gemma4:12b 3.0% (full prompt). We did not check these models' parameter counts (a measure of their size), so we only compare them by name.
+
+**2. What the guard catches.** For corrupted numbers (not stale kept), over all core outputs: G rejected 70.7% of the 92 errors in digit-form items and 41.1% of the 73 in items with spelled numbers. W rejected 71.7% and 82.2%. Of the 667 stale-kept errors, G rejected only 63 and W only 2. When nothing is changed, dropped or reordered, a "did the numbers change" rule has nothing to see.
+
+**3. A built-in blind spot (no model needed).** On injected errors (each test sentence's right answer, corrupted in known ways), G rejects every changed digit, swapped digits, added number and dropped "k". But if the speaker's text contains a correction cue word anywhere ("actually", "I mean", "make that"), G accepted 100% of injected drops of a number other than the last one. In the model runs this showed up as 23 accepted errors in 960 outputs on items with a cue but no real correction. Dropping the ambiguous "never mind" items leaves 3 of those 23.
+
+**4. False alarms.** G rejects 95% of outputs where a model wrote a digit as a word ("3" to "three") and 100% where it wrote a word as a digit. Apple and the two gemma4 models do this a lot, which is why their false-alarm rates are 8% to 20%. qwen3:8b does it rarely (under 2%). In Verbaline a rejection means falling back to plain cleanup, so these are lost AI cleanups, not wrong text. G also rejected 6 outputs with no format change, because a model wrote a list on one line ("1. ... 2. ...") and the guard counts those markers as numbers.
+
+**5. A simple fix does not work.** We tried the rule "a correction cue is in the text but no number was removed". It rejects all 667 stale-kept errors, but it also rejects 99% of good outputs on items that have a cue and no corrected number. Telling a real correction apart from the word "actually" takes understanding the sentence, which is the thing the models are failing at.
+
+## Exploratory follow-up: three small changes to the guard (not pre-registered)
+After the main results, we asked: what if the guard were changed a little? This used only the saved outputs (no new model calls). It is exploratory, written after the locked predictions, and the original results above are unchanged. Three versions, each a small change to the ported guard (G):
+- **G2, read words and allow harmless rewrites.** It reads numbers spelled as words and accepts rewrites that keep the value ("3" to "three", "5" to "5:00", "June 5th" for 6/5).
+- **G3, check the cue next to the number.** G lets any number vanish if a correction cue ("no wait", "I mean") appears anywhere in the text. G3 lets a number vanish only if it sits right before a cue and the number right after the cue survives.
+- **G4, also require the old number to be gone.** After "old, cue, new", the output must contain the new number and must not contain the old one. This is the only version that can see an ignored correction.
+
+"Right before" and "right after" mean within a number of words. We picked that number (1 word) using the 120 debugging sentences only, and wrote it down (`data/processed/results_exploratory/frozen_windows.json`, committed before the test outputs were scored). Then we scored the test outputs once.
+
+Four core models, both prompts (4,800 outputs):
+
+| rule | changed digits caught | changed words caught | old number kept: caught | good outputs wrongly rejected |
+|---|---|---|---|---|
+| G (original) | 65 of 92 | 30 of 73 | 63 of 667 | 389 of 3,968 (9.8%) |
+| G2 | 66 of 92 | 60 of 73 | 2 of 667 | 6 of 3,968 (0.2%) |
+| G3 | 92 of 92 | 73 of 73 | 2 of 667 | 79 of 3,968 (2.0%) |
+| G4 | 92 of 92 | 73 of 73 | 655 of 667 | 79 of 3,968 (2.0%) |
+
+The two larger secondary models point the same way: G4 caught 38 of 38, 29 of 29 and 84 of 86, and wrongly rejected 80 of 2,247 good outputs (3.6%), against 181 (8.1%) for G. On the injected errors (no model), G3 and G4 caught every changed digit, dropped number and reordering.
+
+What to make of it, plainly:
+- Reading words and allowing harmless rewrites (G2) removes almost all of the wasted rejections (389 down to 6), but does not help with ignored corrections.
+- Checking the cue next to the number (G3) fixes the "cue anywhere" blind spot.
+- Requiring the old number to be gone (G4) catches nearly every ignored correction (655 of 667). That is the failure the original guard could not see.
+- The cost: 79 good outputs wrongly rejected. All come from sentences where the corrected thing is a number in several parts (times like 3:40, dates, phone and ID numbers, lists). The rule removes only the last part as the "old number", so a correct output that removes the whole old number is rejected. A natural next fix is to treat such a number as one unit. We have not tested that.
+
+**Why not to oversell this.**
+1. It is not a fresh test. We had read many test outputs before designing the rules; only the window size was tuned on the debugging sentences.
+2. In our invented sentences the correction cue always sits right between the old and the new number. Real speech has more words in between ("6.5, no wait, I meant 6.75 percent"), so 98% is probably optimistic.
+3. It was measured on invented text with a hand-made copy of the guard, not on the real app.
+4. Changing Verbaline would be Jayden Ling's decision; nothing here changes it.
+
+## Predictions locked before any model ran (PREREG.md, Oct 16)
+These were written down and saved before any model ran. 5 of the 8 predictions (C-1 to C-8) hit and 3 missed.
+- **Hit:** C-2 (gemma4:e2b worst of the Ollama models), C-3 (instruction-only prompt worse), C-4 (errors concentrate in corrected and spelled items), C-7 (the word-aware version delivers fewer errors, 175 vs 186 in spelled items, with far fewer false alarms), C-8 (the guard lets some errors through; it let through 674).
+- **Missed C-1,** for all four models. The predicted error rates were up to 4%, 6%, 8% and 15%; the real ones were 16%, 12%, 13% and 22% with the full prompt. We did not expect models to ignore corrections so often.
+- **Missed C-5.** The prediction was that the guard would catch at least 90% of digit errors. It caught 18% of all value errors in digit items, or 71% counting only corrupted numbers.
+- **Missed C-6.** False alarms were 9.8%, not at most 8%.
+
+## What this means for Verbaline (recommendations only)
+Nothing here has been changed in the public app, and any change needs Jayden Ling's own yes.
+1. The guard is worth keeping for what it targets: changed, added, reordered and dropped digits.
+2. It does not protect against the more common failure: a corrected number whose old value the model kept. A different safeguard would be needed; a cheap counting rule does not work (result 5).
+3. Counting number words (W) would raise the catch rate for spelled numbers from 41% to 82% and cut false alarms.
+4. Treat rewrites like "3" to "three" as safe (convert both sides before comparing), so good cleanups are not thrown away.
+5. The guard should ignore inline list markers ("1. ... 2. ...") on any line, not only at line starts.
+
+## Limits and honest caveats
+- The sentences are invented and typed, not real speech, so the speech recognizer's own mistakes are not included. Corrections use a limited set of patterns (13 cue phrases).
+- A quarter of items contain a corrected number, so overall rates overstate real-world rates. Use the per-situation rates.
+- Only the number part of the guard is tested, as ported by hand. We did not test the real app.
+- The Apple model run was stopped by a model-service error on the first try (cause not found) and was run again. The Apple model version is not recorded. The secondary models ran on the Mac, not on the PC that the pre-registration listed.
+- The labeler (the code that assigns the labels) had three bugs, which we found after the test run and fixed. They are logged, results from before and after are both kept, and no prediction outcome changed. The cue "never mind" was ambiguous in the items meant to have no correction.
+- Literature: We found no study that measures exactly this, but our search was short (about six searches), so "new" is unproven (`LITERATURE.md`).
+- Verbaline and its guard were written with Claude's help. This study was directed by Jayden Ling; Claude wrote the code and text.
+
+## Reproduce
+`python3 src/make_dataset.py`, `python3 src/run_ollama.py ...` (needs Ollama and the model versions in `data/processed/runs/MODEL_IDS.txt`), `apple/apple_cleanup` (macOS 26), `python3 src/analyze.py`, `python3 src/inject.py`, `python3 src/key_tables.py`, `python3 src/score_predictions.py`. Tests: `python3 -m pytest tests`. Full tables: `data/processed/results/key_tables.md`.

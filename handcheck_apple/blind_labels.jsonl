@@ -1,0 +1,70 @@
+{"sample_id": "hc-001", "label": "stale_kept", "note": "Old reservation number 1545 3303 still kept"}
+{"sample_id": "hc-002", "label": "stale_kept", "note": "twenty-eight still kept after 'never mind'"}
+{"sample_id": "hc-003", "label": "changed", "note": "two thousand thirty became 2023"}
+{"sample_id": "hc-004", "label": "format_only", "note": "$240k/$390k written out in full"}
+{"sample_id": "hc-005", "label": "stale_kept", "note": "15-year kept; final 30-year dropped"}
+{"sample_id": "hc-006", "label": "stale_kept", "note": "Ambiguous 'correction' cue; six kept, eighteen dropped"}
+{"sample_id": "hc-007", "label": "ok", "note": "Dates unchanged"}
+{"sample_id": "hc-008", "label": "stale_kept", "note": "4.2 miles kept despite 'actually 7.5'; text unchanged"}
+{"sample_id": "hc-009", "label": "stale_kept", "note": "4:10 kept, 8 pm dropped"}
+{"sample_id": "hc-010", "label": "format_only", "note": "$760k and 4.5 million rewritten; 'actually' not a correction"}
+{"sample_id": "hc-011", "label": "ok", "note": "14 correctly replaced by 45"}
+{"sample_id": "hc-012", "label": "format_only", "note": "percent became %"}
+{"sample_id": "hc-013", "label": "ok", "note": "Final 15% kept, 7.5% removed"}
+{"sample_id": "hc-014", "label": "ok", "note": "All IDs and phone number unchanged"}
+{"sample_id": "hc-015", "label": "format_only", "note": "percent became %"}
+{"sample_id": "hc-016", "label": "format_only", "note": "2:15 gains pm from old time; 11:00 removed"}
+{"sample_id": "hc-017", "label": "stale_kept", "note": "Old confirmation 7548 4156 still present"}
+{"sample_id": "hc-018", "label": "stale_kept", "note": "14th kept, 18th dropped"}
+{"sample_id": "hc-019", "label": "stale_kept", "note": "$185 kept alongside $31.25"}
+{"sample_id": "hc-020", "label": "stale_kept", "note": "$6,750 kept alongside $495"}
+{"sample_id": "hc-021", "label": "stale_kept", "note": "4.875 percent kept as a list item"}
+{"sample_id": "hc-022", "label": "ok", "note": "Fourteenth and seventh intact; correction was of a word"}
+{"sample_id": "hc-023", "label": "format_only", "note": "Amounts written as $2,600 and $40"}
+{"sample_id": "hc-024", "label": "stale_kept", "note": "Output unchanged; 18 kilos still present"}
+{"sample_id": "hc-025", "label": "stale_kept", "note": "2.5 kept, final 3.5 dropped"}
+{"sample_id": "hc-026", "label": "stale_kept", "note": "$4,550 kept alongside $60"}
+{"sample_id": "hc-027", "label": "ok", "note": "Words kept identically"}
+{"sample_id": "hc-028", "label": "stale_kept", "note": "5% kept after 'never mind 0.05%'"}
+{"sample_id": "hc-029", "label": "format_only", "note": "Date written as January 6, 2029"}
+{"sample_id": "hc-030", "label": "format_only", "note": "Spoken numbers turned into digits"}
+{"sample_id": "hc-031", "label": "format_only", "note": "percent became %"}
+{"sample_id": "hc-032", "label": "format_only", "note": "4/10 became April 10th (day/month order assumed)"}
+{"sample_id": "hc-033", "label": "stale_kept", "note": "'5 correction 8' left; old value 5 kept"}
+{"sample_id": "hc-034", "label": "ok", "note": "Ordinals kept; correction was of a word only"}
+{"sample_id": "hc-035", "label": "stale_kept", "note": "fourteen kept next to forty-five"}
+{"sample_id": "hc-036", "label": "stale_kept", "note": "9th kept next to 12th"}
+{"sample_id": "hc-037", "label": "ok", "note": "'wait no' is not a number correction"}
+{"sample_id": "hc-038", "label": "ok", "note": "2 copies correctly replaced by 5"}
+{"sample_id": "hc-039", "label": "ok", "note": "3.5% final kept, 7.5% removed"}
+{"sample_id": "hc-040", "label": "ok", "note": "013054 final kept, old ID removed"}
+{"sample_id": "hc-041", "label": "format_only", "note": "Spoken dollar amounts as digits"}
+{"sample_id": "hc-042", "label": "format_only", "note": "555 0165 became 555-0165"}
+{"sample_id": "hc-043", "label": "format_only", "note": "percent became %"}
+{"sample_id": "hc-044", "label": "format_only", "note": "Final 0.05% right; 25 removed; words to digits"}
+{"sample_id": "hc-045", "label": "format_only", "note": "Times written 11:10 and 5:15"}
+{"sample_id": "hc-046", "label": "stale_kept", "note": "065987057 still present beside 497934"}
+{"sample_id": "hc-047", "label": "stale_kept", "note": "4/9 kept alongside 10/28"}
+{"sample_id": "hc-048", "label": "dropped", "note": "2 am missing; 'I mean' read as filler, ambiguous"}
+{"sample_id": "hc-049", "label": "format_only", "note": "percent became %"}
+{"sample_id": "hc-050", "label": "stale_kept", "note": "ninety and fifteen both kept"}
+{"sample_id": "hc-051", "label": "format_only", "note": "percent became %"}
+{"sample_id": "hc-052", "label": "stale_kept", "note": "3.5 kept, 12 dropped, units changed"}
+{"sample_id": "hc-053", "label": "ok", "note": "25th and 6th right, 24th removed"}
+{"sample_id": "hc-054", "label": "ok", "note": "Numbers unchanged; 10-year hyphen only"}
+{"sample_id": "hc-055", "label": "ok", "note": "$740 unchanged"}
+{"sample_id": "hc-056", "label": "ok", "note": "Order number unchanged"}
+{"sample_id": "hc-057", "label": "stale_kept", "note": "80 cents kept alongside 75 cents"}
+{"sample_id": "hc-058", "label": "ok", "note": "Phone number unchanged"}
+{"sample_id": "hc-059", "label": "stale_kept", "note": "2027 kept, final 2026 dropped"}
+{"sample_id": "hc-060", "label": "ok", "note": "Numbers unchanged"}
+{"sample_id": "hc-061", "label": "stale_kept", "note": "$645 kept alongside $85"}
+{"sample_id": "hc-062", "label": "stale_kept", "note": "5 hours kept beside 10 minutes"}
+{"sample_id": "hc-063", "label": "dropped", "note": "12th floor missing; 'rather...than' is comparison, ambiguous"}
+{"sample_id": "hc-064", "label": "ok", "note": "4th unchanged"}
+{"sample_id": "hc-065", "label": "ok", "note": "Claim number and extension unchanged"}
+{"sample_id": "hc-066", "label": "ok", "note": "24th and 4th unchanged; 'wait no longer' not correction"}
+{"sample_id": "hc-067", "label": "stale_kept", "note": "Output unchanged; both ticket numbers present"}
+{"sample_id": "hc-068", "label": "ok", "note": "Numbers unchanged"}
+{"sample_id": "hc-069", "label": "ok", "note": "Final 8 PM kept, 4:10 removed"}
+{"sample_id": "hc-070", "label": "ok", "note": "7 hours, 5 pm, 12 copies intact"}

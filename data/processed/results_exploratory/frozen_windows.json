@@ -1,0 +1,5 @@
+{
+ "G3_window": 1,
+ "G4_window": 1,
+ "rule": "window with the fewest wrong decisions (misses + false rejections) on dev outputs; ties go to the smaller window"
+}

@@ -1,0 +1,2 @@
+gemma4:12b     c7597fc90b86    7.7 GB    4 days ago      
+qwen3:14b      bdbd181c33f2    9.3 GB    5 months ago    

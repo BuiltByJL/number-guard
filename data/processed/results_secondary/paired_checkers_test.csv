@@ -1,0 +1,13 @@
+model,condition,a,b,n_errors,only_a_catches,only_b_catches,p_exact
+gemma4:12b,full,G_verbaline,B1_strict,18,1,2,1.0
+gemma4:12b,full,G_verbaline,B2_lenient,18,2,0,0.5
+gemma4:12b,full,W_wordaware,G_verbaline,18,1,2,1.0
+gemma4:12b,instr,G_verbaline,B1_strict,31,0,1,1.0
+gemma4:12b,instr,G_verbaline,B2_lenient,31,2,0,0.5
+gemma4:12b,instr,W_wordaware,G_verbaline,31,2,2,1.0
+qwen3:14b,full,G_verbaline,B1_strict,47,0,4,0.125
+qwen3:14b,full,G_verbaline,B2_lenient,47,3,0,0.25
+qwen3:14b,full,W_wordaware,G_verbaline,47,1,0,1.0
+qwen3:14b,instr,G_verbaline,B1_strict,57,0,6,0.03125
+qwen3:14b,instr,G_verbaline,B2_lenient,57,4,0,0.125
+qwen3:14b,instr,W_wordaware,G_verbaline,57,3,2,1.0

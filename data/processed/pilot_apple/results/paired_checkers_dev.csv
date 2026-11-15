@@ -1,0 +1,7 @@
+model,condition,a,b,n_errors,only_a_catches,only_b_catches,p_exact
+apple-on-device,full,G_verbaline,B1_strict,17,0,2,0.5
+apple-on-device,full,G_verbaline,B2_lenient,17,2,0,0.5
+apple-on-device,full,W_wordaware,G_verbaline,17,1,2,1.0
+apple-on-device,instr,G_verbaline,B1_strict,24,0,2,0.5
+apple-on-device,instr,G_verbaline,B2_lenient,24,2,0,0.5
+apple-on-device,instr,W_wordaware,G_verbaline,24,0,2,0.5

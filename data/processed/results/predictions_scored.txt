@@ -1,0 +1,12 @@
+C-1 value-error rate, full condition (predicted range -> observed)
+  apple-on-device: 0-4% -> 16.2%  MISS
+  qwen3:8b: 0-6% -> 11.8%  MISS
+  gemma4:e4b: 0-8% -> 12.7%  MISS
+  gemma4:e2b: 2-15% -> 21.7%  MISS
+C-2 gemma4:e2b highest of the Ollama models in both conditions: HIT  qwen3:8b full 11.8 / instr 16.3, gemma4:e2b full 21.7 / instr 23.8, gemma4:e4b full 12.7 / instr 17.0
+C-3 instr >= full for 4 of 4 models (prediction: at least 3 of 4): HIT
+C-4 pooled error rate corrected-or-spelled 42.3% vs none+digits 0.1% (ratio 325.0x; need >= 2x): HIT
+C-5 G catch rate: digit-form 18.1% of 596 errors (need >= 90); spelled 21.2% of 236 (need <= 30): MISS
+C-6 false-alarm rate over outputs with correct values: G 9.8% (need <= 8), B1 19.5% (need > G): MISS
+C-7 delivered errors in spelled items: G 186, W 175; false alarm W 0.7% vs G 9.8% (need W fewer and W-G <= 3 pts): HIT
+C-8 errors accepted by G: 674 of 832 errors in 4800 outputs: HIT

@@ -1,0 +1,5 @@
+checker,errors,caught,corrupted_n,corrupted_caught,corrupted_digits_n,corrupted_digits_caught,corrupted_spelled_n,corrupted_spelled_caught,stale_n,stale_caught,good_n,false_rejections,false_rej_format_only,format_only_n,false_rej_untouched,untouched_n,wrong_decisions
+G,153,47,67,44,38,25,29,19,86,3,2247,181,181,199,0,2048,287
+G2,153,47,67,47,38,24,29,23,86,0,2247,2,2,199,0,2048,108
+G3,153,67,67,67,38,38,29,29,86,0,2247,80,15,199,65,2048,166
+G4,153,151,67,67,38,38,29,29,86,84,2247,80,15,199,65,2048,82

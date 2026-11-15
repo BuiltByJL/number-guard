@@ -1,0 +1,150 @@
+{"sample_id": "hc-001", "label": "ok", "note": "'wait no longer' is not a correction"}
+{"sample_id": "hc-002", "label": "stale_kept", "note": "old tracking number kept after 'never mind'"}
+{"sample_id": "hc-003", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-004", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-005", "label": "stale_kept", "note": "$185 kept after 'or rather $31.25'"}
+{"sample_id": "hc-006", "label": "format_only", "note": "5th/6th resolved to sixth"}
+{"sample_id": "hc-007", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-008", "label": "stale_kept", "note": "40 kept after 'no wait 6'"}
+{"sample_id": "hc-009", "label": "stale_kept", "note": "1:00 kept after 'change that 10:45'"}
+{"sample_id": "hc-010", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-011", "label": "format_only", "note": "2nd to second"}
+{"sample_id": "hc-012", "label": "stale_kept", "note": "four kept after 'rather twelve'"}
+{"sample_id": "hc-013", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-014", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-015", "label": "stale_kept", "note": "output uncleaned; 12% kept after 'sorry i meant 20%'"}
+{"sample_id": "hc-016", "label": "ok", "note": "40-year hyphen only"}
+{"sample_id": "hc-017", "label": "format_only", "note": "3rd to third"}
+{"sample_id": "hc-018", "label": "format_only", "note": "correct final 4:15 pm, written as digits"}
+{"sample_id": "hc-019", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-020", "label": "stale_kept", "note": "ninety kept after 'i meant fifteen'"}
+{"sample_id": "hc-021", "label": "stale_kept", "note": "10:40 kept after 'no wait 3:15'"}
+{"sample_id": "hc-022", "label": "ok", "note": "twenty-fourth hyphen only"}
+{"sample_id": "hc-023", "label": "format_only", "note": "9 to nine"}
+{"sample_id": "hc-024", "label": "format_only", "note": "6th/1st to words"}
+{"sample_id": "hc-025", "label": "format_only", "note": "40 to forty"}
+{"sample_id": "hc-026", "label": "stale_kept", "note": "25th kept alongside corrected 5th"}
+{"sample_id": "hc-027", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-028", "label": "ok", "note": "'change that contract' not a number"}
+{"sample_id": "hc-029", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-030", "label": "format_only", "note": "6th to sixth"}
+{"sample_id": "hc-031", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-032", "label": "stale_kept", "note": "fifteen kept after 'correction twenty'"}
+{"sample_id": "hc-033", "label": "format_only", "note": "3rd to third"}
+{"sample_id": "hc-034", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-035", "label": "format_only", "note": "2nd and 6th to words"}
+{"sample_id": "hc-036", "label": "stale_kept", "note": "0.25 kept after 'actually 4.5'"}
+{"sample_id": "hc-037", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-038", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-039", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-040", "label": "ok", "note": "final value kept, same form"}
+{"sample_id": "hc-041", "label": "format_only", "note": "'never mind' here is not a number correction; digits to words"}
+{"sample_id": "hc-042", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-043", "label": "stale_kept", "note": "first ticket number kept after 'rather'"}
+{"sample_id": "hc-044", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-045", "label": "stale_kept", "note": "$2,750 kept; final $95 missing"}
+{"sample_id": "hc-046", "label": "stale_kept", "note": "$760 kept; ambiguous 'never mind X ... real discount Y'"}
+{"sample_id": "hc-047", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-048", "label": "format_only", "note": "5 am written 5:00 am"}
+{"sample_id": "hc-049", "label": "format_only", "note": "3rd to third"}
+{"sample_id": "hc-050", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-051", "label": "stale_kept", "note": "kept 14th (fourteenth), final 5th missing"}
+{"sample_id": "hc-052", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-053", "label": "stale_kept", "note": "output uncleaned; 0.05% kept"}
+{"sample_id": "hc-054", "label": "stale_kept", "note": "2nd kept after 'make that 14th'"}
+{"sample_id": "hc-055", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-056", "label": "stale_kept", "note": "$1,350 kept after 'i meant $51.45'"}
+{"sample_id": "hc-057", "label": "changed", "note": "point two five percent became 2.5 percent"}
+{"sample_id": "hc-058", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-059", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-060", "label": "format_only", "note": "5th to fifth"}
+{"sample_id": "hc-061", "label": "stale_kept", "note": "2031 kept after 'i mean 2029'"}
+{"sample_id": "hc-062", "label": "stale_kept", "note": "7.5% kept after 'i mean 3.5%'"}
+{"sample_id": "hc-063", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-064", "label": "stale_kept", "note": "first reservation number kept after 'wait no'"}
+{"sample_id": "hc-065", "label": "ok", "note": "'change that alarm' is not a correction"}
+{"sample_id": "hc-066", "label": "stale_kept", "note": "zero point five kept after 'rather thirty'"}
+{"sample_id": "hc-067", "label": "stale_kept", "note": "14th kept after 'i mean 18th'"}
+{"sample_id": "hc-068", "label": "format_only", "note": "3 to three"}
+{"sample_id": "hc-069", "label": "stale_kept", "note": "18 kilos kept after 'never mind 3.5 pounds'"}
+{"sample_id": "hc-070", "label": "ok", "note": "555-0169 hyphen only"}
+{"sample_id": "hc-071", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-072", "label": "stale_kept", "note": "output uncleaned; 30 kept"}
+{"sample_id": "hc-073", "label": "format_only", "note": "3 to three"}
+{"sample_id": "hc-074", "label": "stale_kept", "note": "2:00 am kept after 'make that 7:40'"}
+{"sample_id": "hc-075", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-076", "label": "format_only", "note": "7th/12th to words, final 12th kept"}
+{"sample_id": "hc-077", "label": "ok", "note": "'change that report' not a number"}
+{"sample_id": "hc-078", "label": "stale_kept", "note": "$100 kept after 'make that $53.50'"}
+{"sample_id": "hc-079", "label": "ok", "note": "thirty-five, a.m. forms only"}
+{"sample_id": "hc-080", "label": "format_only", "note": "8% to 8 percent"}
+{"sample_id": "hc-081", "label": "format_only", "note": "3rd/5th to words"}
+{"sample_id": "hc-082", "label": "stale_kept", "note": "0439 kept after 'or rather 9213'"}
+{"sample_id": "hc-083", "label": "format_only", "note": "5 pages to five"}
+{"sample_id": "hc-084", "label": "format_only", "note": "9th/3rd to words"}
+{"sample_id": "hc-085", "label": "stale_kept", "note": "148 kept after 'correction 282'"}
+{"sample_id": "hc-086", "label": "stale_kept", "note": "four thirty kept after 'or rather twelve'"}
+{"sample_id": "hc-087", "label": "ok", "note": "no number correction"}
+{"sample_id": "hc-088", "label": "stale_kept", "note": "fifteen kept after 'i mean thirty'"}
+{"sample_id": "hc-089", "label": "stale_kept", "note": "first ticket kept after 'correction'"}
+{"sample_id": "hc-090", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-091", "label": "stale_kept", "note": "85 cents kept after 'i mean 75'"}
+{"sample_id": "hc-092", "label": "format_only", "note": "digits to words"}
+{"sample_id": "hc-093", "label": "format_only", "note": "4/26 to April 26"}
+{"sample_id": "hc-094", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-095", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-096", "label": "stale_kept", "note": "25 percent kept after 'actually 45'"}
+{"sample_id": "hc-097", "label": "stale_kept", "note": "6 kept after 'correction 25'"}
+{"sample_id": "hc-098", "label": "stale_kept", "note": "eleven thirty kept after 'change that'"}
+{"sample_id": "hc-099", "label": "format_only", "note": "6 to six"}
+{"sample_id": "hc-100", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-101", "label": "stale_kept", "note": "25 tiles kept after 'or rather 52 cabinets'"}
+{"sample_id": "hc-102", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-103", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-104", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-105", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-106", "label": "ok", "note": "final five am kept"}
+{"sample_id": "hc-107", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-108", "label": "stale_kept", "note": "thirteenth kept after 'change that nineteenth'"}
+{"sample_id": "hc-109", "label": "stale_kept", "note": "60 invoices kept after 'no wait 47'"}
+{"sample_id": "hc-110", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-111", "label": "ok", "note": "a.m./p.m. forms only"}
+{"sample_id": "hc-112", "label": "stale_kept", "note": "14th kept after 'i mean 18th'"}
+{"sample_id": "hc-113", "label": "stale_kept", "note": "14 kept after 'wait no 90'"}
+{"sample_id": "hc-114", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-115", "label": "ok", "note": "1:00 removed, 10:45 kept"}
+{"sample_id": "hc-116", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-117", "label": "format_only", "note": "5 and 60 to words"}
+{"sample_id": "hc-118", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-119", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-120", "label": "ok", "note": "'never mind the fifteenth' dropped; ambiguous cue"}
+{"sample_id": "hc-121", "label": "stale_kept", "note": "92701671 kept after 'i meant 013054'"}
+{"sample_id": "hc-122", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-123", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-124", "label": "stale_kept", "note": "8% kept after 'correction 0.75'"}
+{"sample_id": "hc-125", "label": "format_only", "note": "3rd/5th to words"}
+{"sample_id": "hc-126", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-127", "label": "format_only", "note": "4th to fourth"}
+{"sample_id": "hc-128", "label": "stale_kept", "note": "25 percent kept after 'actually 45'"}
+{"sample_id": "hc-129", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-130", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-131", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-132", "label": "ok", "note": "4.2 removed, 7.5 kept"}
+{"sample_id": "hc-133", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-134", "label": "stale_kept", "note": "35 bottles kept after 'actually 28 tiles'"}
+{"sample_id": "hc-135", "label": "format_only", "note": "5 to five"}
+{"sample_id": "hc-136", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-137", "label": "ok", "note": "final 725 kept, no stale"}
+{"sample_id": "hc-138", "label": "ok", "note": "'no wait' is not a correction here"}
+{"sample_id": "hc-139", "label": "stale_kept", "note": "point five percent sale kept; ambiguous 'never mind' cue"}
+{"sample_id": "hc-140", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-141", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-142", "label": "ok", "note": "11:00 pm removed, 2:15 kept"}
+{"sample_id": "hc-143", "label": "stale_kept", "note": "1545 3303 kept after 'i mean'"}
+{"sample_id": "hc-144", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-145", "label": "format_only", "note": "30 removed, 5 to five"}
+{"sample_id": "hc-146", "label": "stale_kept", "note": "fifth kept alongside sixth"}
+{"sample_id": "hc-147", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-148", "label": "ok", "note": "all numbers same value and form"}
+{"sample_id": "hc-149", "label": "format_only", "note": "6 to six"}
+{"sample_id": "hc-150", "label": "stale_kept", "note": "fifteenth kept after 'i meant twenty seventh'"}
