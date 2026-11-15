@@ -1,5 +1,4 @@
-# "6.5, No Wait, 6.75": AI Dictation Cleanup Keeps the Number You Took Back
-<!-- TODO(Jayden): this title promises a silent swap, which is the rarer failure. A replacement is proposed in CORRECTIONS-2026-11-15.md; it changes only with your yes. -->
+# "No No, $95": Small On-Device AI Models Often Fail to Apply a Spoken Number Correction
 
 You say "the flights cost $2,750, no no, $95." The small AI model that tidies up your dictation often fails to apply that correction. Usually it keeps both numbers and leaves your "no no" in the text, so a careful reader can still see it. Sometimes it quietly hands back "$2,750" alone (a real output from this study: gemma4:e4b, item ng-0154).
 
@@ -9,6 +8,8 @@ Drafted with Claude (AI); directed by Jayden Ling. Status: public (Nov 14, 2026)
 Draft dated Oct 17, 2026.
 
 AI tools used: Claude (Anthropic), Opus and Sonnet models. Claude designed the study, wrote the code, ran the models and the analysis, and drafted this text; separate Claude (Sonnet) helpers built the dataset generator and the Apple test harness and did the blind label checks. The exact Claude version numbers were not recorded (UNVERIFIED). A private work log records each step. The models under test are not helpers: Apple's on-device model (macOS 26.6.2; its model version is not exposed), and through Ollama qwen3:8b (500a1f067a9f), gemma4:e2b (45d11505b91d), gemma4:e4b (eb2177adf764), gemma4:12b (c7597fc90b86) and qwen3:14b (bdbd181c33f2). Ollama reports the Apache License 2.0 for all five Ollama models (`ollama show --license`, checked offline Nov 15, 2026). The upstream model cards and Apple's terms for publishing its model's outputs were not checked (UNVERIFIED).
+
+No teacher, mentor or other adult helped with this work; all help came from the AI tools named above.
 
 The cleanup prompt and the number rule tested here were taken from Verbaline, Jayden Ling's public dictation app.
 

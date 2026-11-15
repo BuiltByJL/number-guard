@@ -5,6 +5,8 @@ Oct 17, 2026. Every number below comes from a file in this repo (see "Reproduce"
 
 AI tools used: Claude (Anthropic), Opus and Sonnet models. Claude designed the study, wrote the code, ran the models and the analysis, and drafted this text; separate Claude (Sonnet) helpers built the dataset generator and the Apple test harness and did the blind label checks. The exact Claude version numbers were not recorded (UNVERIFIED). A private work log records each step. The models under test are not helpers: Apple's on-device model (macOS 26.6.2; its model version is not exposed), and through Ollama qwen3:8b (500a1f067a9f), gemma4:e2b (45d11505b91d), gemma4:e4b (eb2177adf764), gemma4:12b (c7597fc90b86) and qwen3:14b (bdbd181c33f2). Ollama reports the Apache License 2.0 for all five Ollama models (`ollama show --license`, checked offline Nov 15, 2026). The upstream model cards and Apple's terms for publishing its model's outputs were not checked (UNVERIFIED).
 
+No teacher, mentor or other adult helped with this work; all help came from the AI tools named above.
+
 ## Abstract
 **Objective.** Small AI models that run on the device itself now tidy up dictated text. We asked whether they change, drop, add or reorder numbers, and how many of those errors the number part of the Verbaline dictation app's "number guard" catches.
 **Data and methods.** 720 invented dictation sentences (600 used for results), each with its right numbers known in advance (`data/processed/dataset.jsonl`, 357 KB, MIT licence). Four core models (Apple's on-device model on macOS 26.6.2; qwen3:8b, gemma4:e2b and gemma4:e4b through Ollama), two prompts, temperature 0, 4,800 calls. The predictions were locked before any study run; only a 12-call smoke test on 6 non-study sentences came first.
