@@ -1,7 +1,7 @@
 # PLAN: Number Guard
 
 Drafted with Claude (AI); directed by Jayden Ling. Status: public (Nov 14, 2026); read and approved by Jayden Ling, Nov 14, 2026. Drafted Oct 16, 2026 (Jayden's decision: start now, finish in October).
-This replaces an earlier draft plan that proposed starting on Nov 2. The research calls are made by the Claude session doing the work and logged in `WORKLOG.md`.
+This replaces an earlier draft plan that proposed starting on Nov 2. The research calls are made by the Claude session doing the work and were logged in a private work log (not in this public copy); who did what is summed up in the credit line at the end of `PREREG.md`.
 
 ## 1. Question
 How often do small on-device language models **change, drop, add or reorder numbers** when they clean up dictated text, and how many of those errors does a simple digit rule catch?

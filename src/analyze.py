@@ -92,7 +92,7 @@ def summarize(rows: list[dict], keys: tuple[str, ...]) -> list[dict]:
             d[f"{name}_caught"] = len(errs) - missed
             d[f"{name}_false_alarms"] = flagged_ok
             d[f"{name}_false_alarm_rate"] = flagged_ok / ok_n if ok_n else float("nan")
-            d[f"{name}_delivered_errors"] = missed          # corrupted outputs that would reach the user
+            d[f"{name}_delivered_errors"] = missed          # erroneous model outputs accepted (fallback text after a rejection is not scored)
         out.append(d)
     return out
 

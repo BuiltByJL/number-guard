@@ -2,7 +2,7 @@
 
 You say "6.5, no wait, 6.75." The small AI model that tidies up your dictation hands back 6.5.
 
-This study tested four small on-device models on 600 dictated sentences, with its predictions locked before the first run. The models almost never mangled a number on their own (about 1% of outputs). But they often ignored a spoken correction: that was 667 of 832 number errors. A simple number-checking rule caught only some of them.
+This study tested four small on-device models on 600 dictated sentences, with its predictions locked before the first run. The models rarely mangled a number on their own (1.8% of outputs where the speaker had not corrected a number). But they often ignored a spoken correction: that was 667 of 832 number errors. A simple number-checking rule caught only some of them.
 
 Drafted with Claude (AI); directed by Jayden Ling. Status: public (Nov 14, 2026); read and approved by Jayden Ling, Nov 14, 2026.
 Draft dated Oct 17, 2026.
@@ -10,12 +10,12 @@ Draft dated Oct 17, 2026.
 The cleanup prompt and the number rule tested here were taken from Verbaline, Jayden Ling's public dictation app.
 
 ## What we found
-- We ran 720 invented dictation sentences (600 used for results) through four small models: Apple's on-device model, qwen3:8b, gemma4:e2b and gemma4:e4b. On their own, the models almost never damaged a number: about 1% of outputs when the speaker had not corrected a number.
+- We ran 720 invented dictation sentences (600 used for results) through four small models: Apple's on-device model, qwen3:8b, gemma4:e2b and gemma4:e4b. On their own, the models rarely damaged a number: 64 of 3,600 outputs (1.8%) when the speaker had not corrected a number, and 13 of 1,920 (0.7%) with no correction or cue word at all. "Number error" means a changed number value; it does not see a changed month, AM to PM, or a lost word like "million" (see `writeup/REPORT.md`, "What the label cannot see").
 - The common failure was a different one: the model **ignored a spoken correction**. "6.5, no wait, 6.75" came back with the old number still in it. That was 667 of 832 number errors.
-- Verbaline's guard caught about 71% of truly corrupted numbers written in digits and 41% of those written as words. It cannot see a number that was kept when it should have been replaced. It also wrongly rejects about 81% of harmless rewrites overall (95% for digit-to-word rewrites like "3" to "three"; see `writeup/REPORT.md`, "Results", Figure 3 and item 4 "False alarms").
-- An exploratory follow-up (not pre-registered, saved outputs only) shows a small rule change could catch 655 of the 667 ignored corrections, but it wrongly rejects 2% of good outputs and was tested only on invented text.
-- Bigger models did much better (gemma4:12b: 3% of outputs wrong; gemma4:e2b: 22%).
-- The sentences are invented and typed, not real speech, and a quarter of them contain a corrected number. So these are not real-world error rates.
+- Verbaline's guard caught about 71% of truly corrupted numbers written in digits and 41% of those written as words. It was not built to catch a number that was kept when it should have been replaced: it missed 604 of those 667. It also wrongly rejects about 81% of harmless rewrites overall (95% for digit-to-word rewrites like "3" to "three"; see `writeup/REPORT.md`, "Results", Figure 3 and item 4 "False alarms").
+- An exploratory follow-up (not pre-registered, saved outputs only) shows a small rule change could catch 655 of the 667 ignored corrections, but it wrongly rejects 2% of good outputs (16.9% of good outputs in sentences where a number was corrected) and was tested only on invented text.
+- Two secondary models had fewer errors (gemma4:12b: 3% of outputs wrong; gemma4:e2b: 22%). We did not verify model sizes or settings, so this does not show that size is the cause.
+- The sentences are invented and typed, not real speech, and a quarter of them contain a corrected number. So these are not real-world error rates, and real-world rates are unknown.
 
 Read `writeup/REPORT.md` for the full write-up (with four charts in `figures/`), `PREREG.md` for the predictions written down before running any model (5 of 8 hit), and the credit line near the top for who did what.
 
