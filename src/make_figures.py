@@ -117,7 +117,7 @@ dw = [r for r in fmt_r if r["surface"] == "digits_to_words"]
 fig.text(0.01, 0.0, f"Four core models, both prompts, test split. Counts: digits {len(corr_dig)}, words {len(corr_sp)}, old number kept {len(stale_r)}, rewrites {len(fmt_r)}, untouched {len(same_r)}.\nDigit-to-word rewrites alone: Verbaline's rule rejects {rej(dw, 'G_verbaline'):.0f}%.", fontsize=7.5, color=MUTED)
 fig.tight_layout(rect=(0, 0.075, 1, 1)); fig.savefig(OUT / "fig3_guard_catches.png"); plt.close(fig); print("wrote fig3_guard_catches.png")
 
-# ---- Figure 4: size within a family -------------------------------------------------
+# ---- Figure 4: error rate by named model variant (no size claim) -------------------------------------------------
 fig, ax = plt.subplots(figsize=(6.4, 3.8)); style(ax)
 fam = {"gemma4": ["gemma4:e2b", "gemma4:e4b", "gemma4:12b"], "qwen3": ["qwen3:8b", "qwen3:14b"]}
 for (name, ms), col in zip(fam.items(), (BLUE, ORANGE)):
@@ -129,9 +129,9 @@ for (name, ms), col in zip(fam.items(), (BLUE, ORANGE)):
     ax.errorbar(xs, vs, yerr=[los, his], color=col, marker="o", markersize=7, linewidth=2, capsize=3, label=name)
     for x, v, m in zip(xs, vs, ms):
         ax.annotate(f"{m.split(':')[1]}  {v:.1f}%", (x, v), textcoords="offset points", xytext=(12, 10 if name == "gemma4" else -16), fontsize=8.5)
-ax.set_xticks([]); ax.set_xlabel("smaller model  to  larger model (within each family)"); ax.set_ylim(0, 30)
+ax.set_xticks([]); ax.set_xlabel("model variants within each family, in the order of their names (sizes not verified)"); ax.set_ylim(0, 30)
 ax.set_ylabel("outputs with a wrong number (%)"); ax.set_xlim(-0.3, 2.6)
-ax.set_title("Bigger models apply corrections much more often", loc="left", fontsize=11, fontweight="bold")
+ax.set_title("Error rate by model variant (named order; not a size effect)", loc="left", fontsize=11, fontweight="bold")
 ax.legend(frameon=False, loc="upper right")
-fig.text(0.01, 0.005, "Verbaline's prompt, 600 test sentences per model, 95% intervals. Model sizes compared by name only.", fontsize=7.5, color=MUTED)
-save(fig, "fig4_size_trend.png")
+fig.text(0.01, 0.005, "Verbaline's prompt, 600 test sentences per model, 95% intervals. Sizes, designs and settings were not checked.", fontsize=7.5, color=MUTED)
+save(fig, "fig4_by_model_variant.png")
