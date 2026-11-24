@@ -59,3 +59,7 @@ all on October 16, 2026. A 12-call smoke test of the Apple model on 6 invented n
 (`PREREG.md`, line 6). To check that the predictions were not changed afterward, run
 `sed -n 8,40p PREREG.md | shasum -a 256`; it should print a hash starting `30d0a1df`. That hash matches the locked file
 in the private repo.
+
+## Related papers
+
+More pre-registered studies by Jayden Ling are on Zenodo: [all papers](https://zenodo.org/search?q=creators.name%3A%22Ling%2C%20Jayden%22). Flagship: *When do operations-research models beat simple baselines on public data? 38 pre-specified tests*, [doi:10.5281/zenodo.24280952](https://doi.org/10.5281/zenodo.24280952). This repo has no Zenodo record of its own yet. Sibling repos: [number-guard](https://github.com/JLFinance25/number-guard), [phantom-answers](https://github.com/JLFinance25/phantom-answers), [date-label-leak](https://github.com/JLFinance25/date-label-leak), [february-cliff](https://github.com/JLFinance25/february-cliff), [chronology-pairs](https://github.com/JLFinance25/chronology-pairs).
